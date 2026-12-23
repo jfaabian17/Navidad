@@ -726,3 +726,75 @@ body {
 .modal-estrella h2 {
   color: #ffe27a;
 }
+
+/* ===========================
+   DESTELLOS RÁPIDOS AL ABRIR
+   =========================== */
+@keyframes destelloRapido {
+  0%, 100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  45% {
+    transform: translateY(-6px) scale(1.12);
+    filter: brightness(1.9) drop-shadow(0 0 18px rgba(255, 245, 185, 0.95));
+  }
+}
+
+@keyframes destelloEstrella {
+  0%, 100% {
+    transform: scale(1);
+    filter: brightness(1) drop-shadow(0 0 8px #ffd700);
+  }
+  45% {
+    transform: scale(1.38) rotate(12deg);
+    filter: brightness(2.1) drop-shadow(0 0 28px #fff8c4);
+  }
+}
+
+@keyframes destelloLuna {
+  0%, 100% {
+    transform: scale(1);
+    filter: brightness(1);
+    box-shadow:
+      0 0 36px rgba(255, 250, 215, 0.88),
+      0 0 95px rgba(190, 220, 255, 0.48),
+      0 0 170px rgba(130, 170, 255, 0.26);
+  }
+  45% {
+    transform: scale(1.15);
+    filter: brightness(1.55);
+    box-shadow:
+      0 0 65px rgba(255, 255, 235, 1),
+      0 0 140px rgba(210, 235, 255, 0.85),
+      0 0 220px rgba(160, 200, 255, 0.55);
+  }
+}
+
+.regalo-item:nth-child(1) .regalo {
+  animation: destelloRapido 0.36s ease-out 0.25s 1;
+}
+
+.regalo-item:nth-child(2) .regalo {
+  animation: destelloRapido 0.36s ease-out 0.45s 1;
+}
+
+.regalo-item:nth-child(3) .regalo {
+  animation: destelloRapido 0.36s ease-out 0.65s 1;
+}
+
+.regalo-item:nth-child(4) .regalo {
+  animation: destelloRapido 0.36s ease-out 0.85s 1;
+}
+
+.estrella {
+  animation:
+    destelloEstrella 0.4s ease-out 1.05s 1,
+    brillarEstrella 2.2s ease-in-out 1.45s infinite alternate;
+}
+
+.luna {
+  animation:
+    destelloLuna 0.45s ease-out 1.28s 1,
+    brillarLuna 5s ease-in-out 1.73s infinite alternate;
+}
