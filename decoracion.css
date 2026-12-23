@@ -679,26 +679,43 @@ body {
 }
 
 .estrella:hover {
-  animation-play-state: paused;
-  transform: scale(1.2);
-  filter: drop-shadow(0 0 26px #fff3a1);
+  animation: none;
+  transform: scale(1.22) rotate(12deg);
+  filter: brightness(1.2);
 }
 
+/* Giro y destello al hacer clic */
 .toggle-estrella:checked + .arbol .estrella {
-  animation-play-state: paused;
-  transform: scale(1.25) rotate(18deg);
-  filter: drop-shadow(0 0 30px #fff7b2);
+  animation: girarEstrella 0.65s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
 }
 
+@keyframes girarEstrella {
+  0% {
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.55) rotate(180deg);
+    filter: brightness(1.65);
+  }
+  100% {
+    transform: scale(1.25) rotate(360deg);
+    filter: brightness(1.25);
+  }
+}
+
+/* Pequeña pausa para que se vea girar la estrella antes de abrir el mensaje */
 .toggle-estrella:checked ~ .overlay-estrella {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+  transition-delay: 0.35s;
 }
 
 .toggle-estrella:checked ~ .overlay-estrella .modal {
   transform: scale(1);
   opacity: 1;
+  transition-delay: 0.35s;
 }
 
 .modal-estrella {
