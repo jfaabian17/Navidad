@@ -730,25 +730,36 @@ body {
 /* ===========================
    DESTELLOS RÁPIDOS AL ABRIR
    =========================== */
-@keyframes destelloRapido {
+@keyframes destelloRegalo {
   0%, 100% {
-    transform: scale(1);
+    transform: translateY(0) scale(1);
     filter: brightness(1);
   }
   45% {
-    transform: translateY(-6px) scale(1.12);
-    filter: brightness(1.9) drop-shadow(0 0 18px rgba(255, 245, 185, 0.95));
+    transform: translateY(-10px) scale(1.16);
+    filter: brightness(2.4) drop-shadow(0 0 22px #fff6b8);
+  }
+}
+
+@keyframes destelloLuz {
+  0%, 100% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.4);
+  }
+  45% {
+    opacity: 1;
+    transform: translateX(-50%) scale(2.2);
   }
 }
 
 @keyframes destelloEstrella {
   0%, 100% {
-    transform: scale(1);
-    filter: brightness(1) drop-shadow(0 0 8px #ffd700);
+    transform: scale(1) rotate(0deg);
+    filter: brightness(1);
   }
   45% {
-    transform: scale(1.38) rotate(12deg);
-    filter: brightness(2.1) drop-shadow(0 0 28px #fff8c4);
+    transform: scale(1.5) rotate(22deg);
+    filter: brightness(2.6) saturate(1.5);
   }
 }
 
@@ -762,39 +773,36 @@ body {
       0 0 170px rgba(130, 170, 255, 0.26);
   }
   45% {
-    transform: scale(1.15);
-    filter: brightness(1.55);
+    transform: scale(1.22);
+    filter: brightness(1.85);
     box-shadow:
-      0 0 65px rgba(255, 255, 235, 1),
-      0 0 140px rgba(210, 235, 255, 0.85),
-      0 0 220px rgba(160, 200, 255, 0.55);
+      0 0 75px rgba(255, 255, 240, 1),
+      0 0 160px rgba(210, 235, 255, 0.95),
+      0 0 240px rgba(160, 200, 255, 0.65);
   }
 }
 
-.regalo-item:nth-child(1) .regalo {
-  animation: destelloRapido 0.36s ease-out 0.25s 1;
-}
+/* Secuencia: Regalo 1 -> 2 -> 3 -> 4 -> Estrella -> Luna */
+.regalo-item:nth-of-type(1) .regalo { animation: destelloRegalo 0.45s ease-out 0.6s 1; }
+.regalo-item:nth-of-type(1) .brillo { animation: destelloLuz 0.45s ease-out 0.6s 1; }
 
-.regalo-item:nth-child(2) .regalo {
-  animation: destelloRapido 0.36s ease-out 0.45s 1;
-}
+.regalo-item:nth-of-type(2) .regalo { animation: destelloRegalo 0.45s ease-out 0.85s 1; }
+.regalo-item:nth-of-type(2) .brillo { animation: destelloLuz 0.45s ease-out 0.85s 1; }
 
-.regalo-item:nth-child(3) .regalo {
-  animation: destelloRapido 0.36s ease-out 0.65s 1;
-}
+.regalo-item:nth-of-type(3) .regalo { animation: destelloRegalo 0.45s ease-out 1.1s 1; }
+.regalo-item:nth-of-type(3) .brillo { animation: destelloLuz 0.45s ease-out 1.1s 1; }
 
-.regalo-item:nth-child(4) .regalo {
-  animation: destelloRapido 0.36s ease-out 0.85s 1;
-}
+.regalo-item:nth-of-type(4) .regalo { animation: destelloRegalo 0.45s ease-out 1.35s 1; }
+.regalo-item:nth-of-type(4) .brillo { animation: destelloLuz 0.45s ease-out 1.35s 1; }
 
 .estrella {
   animation:
-    destelloEstrella 0.4s ease-out 1.05s 1,
-    brillarEstrella 2.2s ease-in-out 1.45s infinite alternate;
+    destelloEstrella 0.5s ease-out 1.6s 1,
+    brillarEstrella 2.2s ease-in-out 2.15s infinite alternate;
 }
 
 .luna {
   animation:
-    destelloLuna 0.45s ease-out 1.28s 1,
-    brillarLuna 5s ease-in-out 1.73s infinite alternate;
+    destelloLuna 0.55s ease-out 1.85s 1,
+    brillarLuna 5s ease-in-out 2.45s infinite alternate;
 }
