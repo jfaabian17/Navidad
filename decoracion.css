@@ -664,3 +664,48 @@ body {
     margin-top: -55px;
   }
 }
+
+/* ===========================
+   ESTRELLA CLICKEABLE
+   =========================== */
+.toggle-estrella {
+  display: none;
+}
+
+.estrella {
+  display: block;
+  cursor: pointer;
+  transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.estrella:hover {
+  animation-play-state: paused;
+  transform: scale(1.2);
+  filter: drop-shadow(0 0 26px #fff3a1);
+}
+
+.toggle-estrella:checked + .arbol .estrella {
+  animation-play-state: paused;
+  transform: scale(1.25) rotate(18deg);
+  filter: drop-shadow(0 0 30px #fff7b2);
+}
+
+.toggle-estrella:checked ~ .overlay-estrella {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.toggle-estrella:checked ~ .overlay-estrella .modal {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.modal-estrella {
+  border-color: #ffd700;
+  box-shadow: 0 0 38px rgba(255, 215, 0, 0.45);
+}
+
+.modal-estrella h2 {
+  color: #ffe27a;
+}
