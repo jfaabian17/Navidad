@@ -9,9 +9,20 @@
 </head>
 <body>
 
-  <!-- Cielo nocturno y luna llena -->
+  <!-- Cielo nocturno y luna llena clickeable -->
   <div class="estrellas" aria-hidden="true"></div>
-  <div class="luna" aria-hidden="true"></div>
+  <input type="checkbox" id="luna-secreta" class="toggle-luna">
+  <label for="luna-secreta" class="luna" title="Toca la luna"></label>
+
+  <!-- Mensaje secreto al tocar la luna -->
+  <div class="overlay overlay-luna">
+    <label for="luna-secreta" class="overlay-fondo"></label>
+    <div class="modal modal-luna">
+      <h2>Luna llena</h2>
+      <p>Te Amo</p>
+      <label for="luna-secreta" class="btn-cerrar">Cerrar</label>
+    </div>
+  </div>
 
   <!-- Suelo con césped verde -->
   <div class="suelo-cesped" aria-hidden="true">
