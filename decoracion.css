@@ -4,6 +4,10 @@
   padding: 0;
 }
 
+:root {
+  color-scheme: dark;
+}
+
 body {
   min-height: 100vh;
   display: flex;
@@ -11,36 +15,209 @@ body {
   align-items: center;
   font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
   color: #fff;
-  background: radial-gradient(circle at top, #2c1338 0%, #14081f 65%, #09030f 100%);
+  background: linear-gradient(180deg, #040817 0%, #0b1433 42%, #191a40 72%, #24193d 100%);
   overflow-x: hidden;
   padding: 24px 16px;
 }
 
-/* Nieve sutil de fondo */
-body::before {
-  content: "";
+/* ===========================
+   NOCHE ESTRELLADA Y LUNA LLENA
+   =========================== */
+.estrellas {
   position: fixed;
   inset: 0;
+  z-index: 0;
   pointer-events: none;
   background-image:
-    radial-gradient(2px 2px at 15% 20%, rgba(255, 255, 255, 0.8), transparent),
-    radial-gradient(3px 3px at 35% 60%, rgba(255, 220, 240, 0.6), transparent),
-    radial-gradient(2px 2px at 65% 15%, rgba(255, 255, 255, 0.7), transparent),
-    radial-gradient(3px 3px at 82% 45%, rgba(255, 200, 230, 0.6), transparent),
-    radial-gradient(2px 2px at 25% 85%, rgba(255, 255, 255, 0.7), transparent),
-    radial-gradient(2px 2px at 75% 80%, rgba(255, 255, 255, 0.6), transparent);
-  background-size: 320px 320px;
-  animation: nevar 14s linear infinite;
+    radial-gradient(1.5px 1.5px at 8% 12%, #ffffff, transparent),
+    radial-gradient(2px 2px at 18% 28%, #dbeafe, transparent),
+    radial-gradient(1.5px 1.5px at 27% 10%, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 42% 18%, #fef3c7, transparent),
+    radial-gradient(2px 2px at 56% 8%, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 68% 24%, #dbeafe, transparent),
+    radial-gradient(1.5px 1.5px at 78% 12%, #ffffff, transparent),
+    radial-gradient(2px 2px at 90% 26%, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 14% 46%, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 86% 44%, #fef3c7, transparent),
+    radial-gradient(1.5px 1.5px at 34% 38%, #ffffff, transparent),
+    radial-gradient(1.5px 1.5px at 62% 40%, #dbeafe, transparent);
+  background-size: 480px 360px;
+  animation: titilarEstrellas 4s ease-in-out infinite alternate;
 }
 
-@keyframes nevar {
+@keyframes titilarEstrellas {
+  from { opacity: 0.55; }
+  to   { opacity: 1; }
+}
+
+.luna {
+  position: fixed;
+  top: 42px;
+  right: 8%;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 30% 35%, rgba(185, 178, 150, 0.38) 0 11%, transparent 13%),
+    radial-gradient(circle at 64% 28%, rgba(180, 172, 145, 0.3) 0 8%, transparent 10%),
+    radial-gradient(circle at 58% 66%, rgba(175, 168, 140, 0.35) 0 14%, transparent 16%),
+    radial-gradient(circle at 28% 72%, rgba(185, 178, 150, 0.25) 0 7%, transparent 9%),
+    radial-gradient(circle at 35% 32%, #fffef5 0%, #f7f1d5 58%, #dcd3ae 100%);
+  box-shadow:
+    0 0 32px rgba(255, 250, 215, 0.8),
+    0 0 85px rgba(190, 215, 255, 0.4),
+    0 0 150px rgba(130, 165, 255, 0.22);
+  animation: resplandorLuna 5s ease-in-out infinite alternate;
+}
+
+@keyframes resplandorLuna {
+  from {
+    transform: scale(1);
+    box-shadow:
+      0 0 28px rgba(255, 250, 215, 0.72),
+      0 0 75px rgba(190, 215, 255, 0.35),
+      0 0 140px rgba(130, 165, 255, 0.18);
+  }
+  to {
+    transform: scale(1.03);
+    box-shadow:
+      0 0 40px rgba(255, 250, 215, 0.9),
+      0 0 100px rgba(190, 215, 255, 0.48),
+      0 0 175px rgba(130, 165, 255, 0.28);
+  }
+}
+
+/* ===========================
+   CÉSPED NOCTURNO
+   =========================== */
+.cesped {
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: calc(50vh - 135px);
+  min-height: 165px;
+  z-index: 2;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Colina trasera */
+.cesped-fondo {
+  position: absolute;
+  bottom: 0;
+  left: -12%;
+  width: 124%;
+  height: 100%;
+  border-radius: 50% 50% 0 0 / 55px 55px 0 0;
+  background: linear-gradient(180deg, #175234 0%, #0d3621 55%, #071e12 100%);
+  box-shadow: inset 0 8px 20px rgba(185, 255, 220, 0.12);
+}
+
+/* Colina delantera con textura de pasto */
+.cesped-frente {
+  position: absolute;
+  bottom: 0;
+  left: -10%;
+  width: 120%;
+  height: 86%;
+  border-radius: 50% 50% 0 0 / 48px 48px 0 0;
+  background:
+    repeating-linear-gradient(
+      82deg,
+      rgba(120, 235, 160, 0.08) 0 2px,
+      transparent 2px 9px
+    ),
+    repeating-linear-gradient(
+      -82deg,
+      rgba(10, 45, 25, 0.22) 0 2px,
+      transparent 2px 11px
+    ),
+    linear-gradient(180deg, #277848 0%, #16522f 38%, #0c311c 78%, #071c10 100%);
+  box-shadow:
+    inset 0 10px 22px rgba(210, 255, 230, 0.18),
+    0 -8px 24px rgba(0, 0, 0, 0.35);
+}
+
+/* ===========================
+   NIEVE CAYENDO INFINITAMENTE
+   =========================== */
+.nieve {
+  position: fixed;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.nieve-capa {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+}
+
+/* Capa cercana: copos grandes */
+.capa-1 {
+  background-image:
+    radial-gradient(3.5px 3.5px at 25px 40px, rgba(255, 255, 255, 0.95), transparent),
+    radial-gradient(3px 3px at 110px 95px, rgba(255, 240, 250, 0.9), transparent),
+    radial-gradient(4px 4px at 195px 30px, rgba(255, 255, 255, 0.9), transparent),
+    radial-gradient(3px 3px at 65px 180px, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(3.5px 3.5px at 220px 210px, rgba(235, 245, 255, 0.95), transparent),
+    radial-gradient(2.5px 2.5px at 150px 240px, rgba(255, 255, 255, 0.85), transparent);
+  background-size: 260px 260px;
+  animation: nevarCapa1 8s linear infinite;
+}
+
+/* Capa media: copos medianos con brisa contraria */
+.capa-2 {
+  background-image:
+    radial-gradient(2.5px 2.5px at 40px 20px, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(2px 2px at 130px 75px, rgba(255, 230, 245, 0.75), transparent),
+    radial-gradient(2.5px 2.5px at 250px 120px, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(2px 2px at 85px 210px, rgba(220, 240, 255, 0.75), transparent),
+    radial-gradient(2.5px 2.5px at 290px 260px, rgba(255, 255, 255, 0.8), transparent),
+    radial-gradient(2px 2px at 185px 305px, rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(2px 2px at 315px 45px, rgba(255, 255, 255, 0.7), transparent);
+  background-size: 340px 340px;
+  animation: nevarCapa2 13s linear infinite;
+}
+
+/* Capa lejana: copos pequeños y lentos */
+.capa-3 {
+  background-image:
+    radial-gradient(1.5px 1.5px at 20px 60px, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(1.5px 1.5px at 90px 25px, rgba(255, 255, 255, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 160px 90px, rgba(255, 230, 245, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 55px 145px, rgba(255, 255, 255, 0.65), transparent),
+    radial-gradient(1.5px 1.5px at 140px 175px, rgba(225, 240, 255, 0.6), transparent),
+    radial-gradient(1.5px 1.5px at 185px 135px, rgba(255, 255, 255, 0.55), transparent);
+  background-size: 200px 200px;
+  animation: nevarCapa3 19s linear infinite;
+}
+
+@keyframes nevarCapa1 {
   from { background-position: 0 0; }
-  to { background-position: 0 320px; }
+  to   { background-position: 260px 520px; }
 }
 
+@keyframes nevarCapa2 {
+  from { background-position: 0 0; }
+  to   { background-position: -340px 680px; }
+}
+
+@keyframes nevarCapa3 {
+  from { background-position: 0 0; }
+  to   { background-position: 200px 400px; }
+}
+
+/* ===========================
+   ESCENA CENTRAL
+   =========================== */
 .escena {
   position: relative;
-  z-index: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -50,12 +227,14 @@ body::before {
 }
 
 .titulo {
+  position: relative;
+  z-index: 5;
   font-size: 2rem;
   letter-spacing: 2px;
   text-transform: uppercase;
   margin-bottom: 18px;
   color: #ffd1e8;
-  text-shadow: 0 0 14px rgba(255, 105, 180, 0.7);
+  text-shadow: 0 0 14px rgba(255, 105, 180, 0.75);
   text-align: center;
 }
 
@@ -64,6 +243,7 @@ body::before {
    =========================== */
 .arbol {
   position: relative;
+  z-index: 5;
   width: 260px;
   height: 330px;
   display: flex;
@@ -145,7 +325,7 @@ body::before {
 
 .esfera:nth-child(odd) {
   background: radial-gradient(circle at 35% 35%, #ffffff, #ffd700);
-  box-shadow: 0 0 8px rgba(255, 215, 0, 0.8);
+  box-shadow: 0 0 8px rgba(255, 215, 0, 0.85);
 }
 
 .esfera:nth-child(even) {
@@ -174,31 +354,46 @@ body::before {
    REGALOS DEBAJO DEL ÁRBOL
    =========================== */
 .regalos {
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: flex-end;
   flex-wrap: wrap;
   gap: 26px;
   margin-top: -10px;
-  z-index: 10;
 }
 
 .regalo-item {
   position: relative;
 }
 
-/* Oculta el checkbox real */
 .toggle-regalo {
   display: none;
 }
 
 .regalo {
   position: relative;
+  z-index: 8;
   display: block;
   width: 78px;
   height: 76px;
   cursor: pointer;
   transition: transform 0.25s ease;
+}
+
+/* Sombra sobre el césped */
+.regalo::after {
+  content: "";
+  position: absolute;
+  bottom: -7px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 12px;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.45);
+  filter: blur(3px);
+  z-index: -1;
 }
 
 .regalo:hover {
@@ -216,7 +411,6 @@ body::before {
   overflow: hidden;
 }
 
-/* Cinta vertical */
 .caja::before {
   content: "";
   position: absolute;
@@ -228,7 +422,6 @@ body::before {
   background: var(--cinta);
 }
 
-/* Tapa del regalo (estado cerrado) */
 .tapa {
   position: absolute;
   bottom: 50px;
@@ -253,7 +446,6 @@ body::before {
   background: var(--cinta);
 }
 
-/* Moño de la tapa */
 .mono {
   position: absolute;
   top: -12px;
@@ -285,7 +477,6 @@ body::before {
   transform: rotate(18deg);
 }
 
-/* Luz interna al abrirse */
 .brillo {
   position: absolute;
   bottom: 46px;
@@ -362,11 +553,10 @@ body::before {
   transition: opacity 0.35s ease, visibility 0.35s ease;
 }
 
-/* Opacidad sobre el resto de la pantalla */
 .overlay-fondo {
   position: absolute;
   inset: 0;
-  background: rgba(10, 4, 18, 0.78);
+  background: rgba(6, 6, 18, 0.8);
   backdrop-filter: blur(3px);
   cursor: pointer;
 }
@@ -416,7 +606,6 @@ body::before {
   box-shadow: 0 0 14px rgba(255, 92, 168, 0.7);
 }
 
-/* Mostrar el texto y la opacidad al abrir el regalo */
 .toggle-regalo:checked ~ .overlay {
   opacity: 1;
   visibility: visible;
@@ -426,4 +615,18 @@ body::before {
 .toggle-regalo:checked ~ .overlay .modal {
   transform: scale(1);
   opacity: 1;
+}
+
+/* Ajuste para pantallas pequeñas */
+@media (max-width: 540px) {
+  .luna {
+    width: 72px;
+    height: 72px;
+    top: 22px;
+    right: 6%;
+  }
+
+  .titulo {
+    font-size: 1.55rem;
+  }
 }
